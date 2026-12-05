@@ -2,6 +2,7 @@ package com.rafaelqueiroz.rqbiblioteca.controllers.handlers;
 
 import com.rafaelqueiroz.rqbiblioteca.dto.error.CustomError;
 import com.rafaelqueiroz.rqbiblioteca.dto.error.ValidationError;
+import com.rafaelqueiroz.rqbiblioteca.exceptions.BusinessException;
 import com.rafaelqueiroz.rqbiblioteca.exceptions.DatabaseException;
 import com.rafaelqueiroz.rqbiblioteca.exceptions.ForbiddenException;
 import com.rafaelqueiroz.rqbiblioteca.exceptions.ResourceNotFoundException;
@@ -45,6 +46,13 @@ public class ControllerExceptionHandler {
     @ExceptionHandler(ForbiddenException.class)
     public ResponseEntity<CustomError> forbidden(ForbiddenException e, HttpServletRequest request) {
         HttpStatus status = HttpStatus.FORBIDDEN;
+        CustomError err = new CustomError(Instant.now(), status.value(), e.getMessage(), request.getRequestURI());
+        return ResponseEntity.status(status).body(err);
+    }
+
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<CustomError> businessException(BusinessException e, HttpServletRequest request) {
+        HttpStatus status = HttpStatus.UNPROCESSABLE_CONTENT;
         CustomError err = new CustomError(Instant.now(), status.value(), e.getMessage(), request.getRequestURI());
         return ResponseEntity.status(status).body(err);
     }
