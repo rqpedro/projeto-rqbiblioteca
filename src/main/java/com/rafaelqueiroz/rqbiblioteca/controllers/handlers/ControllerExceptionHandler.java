@@ -2,10 +2,7 @@ package com.rafaelqueiroz.rqbiblioteca.controllers.handlers;
 
 import com.rafaelqueiroz.rqbiblioteca.dto.error.CustomError;
 import com.rafaelqueiroz.rqbiblioteca.dto.error.ValidationError;
-import com.rafaelqueiroz.rqbiblioteca.exceptions.BusinessException;
-import com.rafaelqueiroz.rqbiblioteca.exceptions.DatabaseException;
-import com.rafaelqueiroz.rqbiblioteca.exceptions.ForbiddenException;
-import com.rafaelqueiroz.rqbiblioteca.exceptions.ResourceNotFoundException;
+import com.rafaelqueiroz.rqbiblioteca.exceptions.*;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -53,6 +50,13 @@ public class ControllerExceptionHandler {
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<CustomError> businessException(BusinessException e, HttpServletRequest request) {
         HttpStatus status = HttpStatus.UNPROCESSABLE_CONTENT;
+        CustomError err = new CustomError(Instant.now(), status.value(), e.getMessage(), request.getRequestURI());
+        return ResponseEntity.status(status).body(err);
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<CustomError> conflictException(ConflictException e, HttpServletRequest request) {
+        HttpStatus status = HttpStatus.CONFLICT;
         CustomError err = new CustomError(Instant.now(), status.value(), e.getMessage(), request.getRequestURI());
         return ResponseEntity.status(status).body(err);
     }
