@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class AutorService {
 
-    private static final String NOME_RESERVADO = "Anônimo";
+    public static final String NOME_RESERVADO = "Anônimo";
 
     private final AutorRepository autorRepository;
     public AutorService(AutorRepository autorRepository) {
@@ -74,7 +74,7 @@ public class AutorService {
         }
     }
 
-    // Métodos Extras
+    // Métodos auxiliares
     private void copyDtoToEntity(AutorDTO dto, Autor entity) {
         entity.setNome(dto.getNome().trim());
 
